@@ -133,25 +133,24 @@ RSpec.describe Operations::Contracts::AuthenticateUser do
       end
     end
 
-    context "with password shorter than 6 characters" do
+    context "with password shorter than 4 characters" do
       let(:params) { { email: "valid@example.com", password: "abc" } }
 
       it "is a failure" do
         result = contract.call(params)
 
         expect(result).to be_failure
-        expect(result.errors[:password]).to include("must be at least 6 characters")
+        expect(result.errors[:password]).to include("must be at least 4 characters")
       end
     end
 
-    context "with password of 5 characters" do
-      let(:params) { { email: "valid@example.com", password: "short" } }
+    context "with password of exactly 4 characters" do
+      let(:params) { { email: "valid@example.com", password: "test" } }
 
-      it "is a failure" do
+      it "is successful" do
         result = contract.call(params)
 
-        expect(result).to be_failure
-        expect(result.errors[:password]).to include("must be at least 6 characters")
+        expect(result).to be_success
       end
     end
   end
@@ -183,7 +182,7 @@ RSpec.describe Operations::Contracts::AuthenticateUser do
   end
 
   describe "errors format" do
-    let(:params) { { email: "invalid", password: "short" } }
+    let(:params) { { email: "invalid", password: "abc" } }
 
     it "returns errors as a hash" do
       result = contract.call(params)

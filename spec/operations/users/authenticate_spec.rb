@@ -64,7 +64,7 @@ RSpec.describe Operations::Users::Authenticate do
 
     context "with password too short" do
       it "returns Failure with validation errors" do
-        result = operation.call(email: "valid@example.com", password: "short")
+        result = operation.call(email: "valid@example.com", password: "abc")
 
         expect(result).to be_failure
         expect(result.failure).to be_an(Array)
